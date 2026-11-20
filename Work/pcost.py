@@ -1,3 +1,38 @@
 # pcost.py
 #
 # Exercise 1.27
+import csv
+import sys
+
+def portfolio_cost(file_name: str, verbose = False) -> float:
+    'Calculates the total market value of a portfolio'
+    
+    total_price = 0
+
+    f = open(file_name, 'rt')
+    rows = csv.reader(f)
+    next(rows)
+    for row in rows:
+        # row = line.split(',')
+        try:
+            total_price += int(row[1]) * float(row[2][:5])
+        except ValueError:
+            print('Could not read line')
+            # continue
+        if verbose:
+            print(row[1])
+    
+    return total_price
+
+if len(sys.argv) == 2:
+    filename = sys.argv[1]
+else:
+    filename = 'Work/Data/portfolio.csv'
+    
+cost = portfolio_cost(filename)
+print(f'Total price: {cost}')
+    
+    
+    
+
+
