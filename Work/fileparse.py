@@ -24,20 +24,23 @@ def parser_csv(filename: str, select = None, types = None, has_header = True, de
             headers = [headers_all[i] for i in idx]
             
         records = []
-        for row_all in rows:
-            if not row_all: # Skip rows that are empty
-                continue
-            # Do type conversion if relevant
-            if not has_header:
-                idx = [i for i in range(len(row_all))]
-            if types:
-                row = [func(row_all[i]) for i, func in zip(idx, types)]
-            else:
-                row = [row_all[i] for i in idx]
-            if has_header:
-                record = dict(zip(headers, row))
-            if not has_header:
-                record = row
+        for j, row_all in enumerate(rows):
+            try:
+                if not row_all: # Skip rows that are empty
+                    continue
+                # Do type conversion if relevant
+                if not has_header:
+                    idx = [i for i in range(len(row_all))]
+                if types:
+                    row = [func(row_all[i]) for i, func in zip(idx, types)]
+                else:
+                    row = [row_all[i] for i in idx]
+                if has_header:
+                    record = dict(zip(headers, row))
+                if not has_header:
+                    record = row
+            except ValueError as e:
+                print(f'Row {j}: {e}')
             records.append(record)
     
     return records
