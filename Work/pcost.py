@@ -11,11 +11,12 @@ def portfolio_cost(file_name: str, verbose = False) -> float:
 
     f = open(file_name, 'rt')
     rows = csv.reader(f)
-    next(rows)
+    headers = next(rows)
     for i, row in enumerate(rows):
         # row = line.split(',')
+        record = dict(zip(headers, row))
         try:
-            total_price += int(row[1]) * float(row[2][:5])
+            total_price += int(record['shares']) * float(record['price'][:5])
         except ValueError:
             print(f'Could not read line nr {i}')
             # continue

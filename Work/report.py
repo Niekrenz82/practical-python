@@ -51,25 +51,21 @@ def make_report(portfolio, prices):
 def make_report_args():
     return make_report(portfolio, prices)
 
+def print_report(report):
+    headers = ('Name', 'Shares', 'Price', 'Change')
 
-report = make_report_args()
-headers = ('Name', 'Shares', 'Price', 'Change')
+    for c in headers:
+        print(f'{c:>10s} ', end='')
+    print('')
+    print(('-'*10+' ')*4)
+    for name, shares, price, change in report:
+        print(f'{name:>10s} {shares:>10d} {price:>10.2f} {change:>10.2f}')
+        
+def portfolio_report(file_portfolio: str, file_price: str):
+    portfolio = read_portfolio(file_portfolio)
+    prices = read_prices(file_price)
+    report = make_report(portfolio, prices)
+    print_report(report) 
+        
+print_report(make_report_args())
 
-for c in headers:
-    print(f'{c:>10s} ', end='')
-print('')
-print(('-'*10+' ')*4)
-for name, shares, price, change in report:
-    print(f'{name:>10s} {shares:>10d} {price:>10.2f} {change:>10.2f}')
-
-# pprint(make_report(portfolio, prices))
-
-# print(prices)
-
-# gain = 0
-# for holding in portfolio:
-#     stock = holding['name']
-#     PL = (float(prices[stock]) - holding['price'])*holding['shares']
-#     print(f'P&L for {stock}: {PL}')
-#     gain += PL
-# print(f'Total Gain: {gain}')
