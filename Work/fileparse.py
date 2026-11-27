@@ -17,11 +17,13 @@ def parser_csv(filename: str, select = None, types = None, has_header = True, de
             if not select:
                 select = headers_all
             # we can then check if types have right format
-            if not len(select) == len(types):
+            
+            if not types is None and len(select) != len(types):
                 raise ValueError('Select and types must be same length')
             
-            idx = [i for i, name in enumerate(headers_all) if (name in select)]
-            headers = [headers_all[i] for i in idx]
+            # Keep the order given in select, so types line up with it
+            idx = [headers_all.index(name) for name in select]
+            headers = list(select)
             
         records = []
         for j, row_all in enumerate(rows):
@@ -39,8 +41,8 @@ def parser_csv(filename: str, select = None, types = None, has_header = True, de
                     record = dict(zip(headers, row))
                 if not has_header:
                     record = row
+                records.append(record)
             except ValueError as e:
                 print(f'Row {j}: {e}')
-            records.append(record)
     
     return records

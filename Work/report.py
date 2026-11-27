@@ -3,38 +3,47 @@
 # Exercise 2.4
 import csv
 from pprint import pprint
+import fileparse
 
 def read_portfolio(file_name: str) -> list:
     'Function that takes in a csv file, and converts to a list'
-    table = []
+    # table = []
     
-    with open(file_name, 'rt') as f:
-        rows = csv.reader(f)
-        header = next(rows)
-        for row in rows:
-            table.append(
-                {
-                    'name': row[0],
-                    'shares': int(row[1]),
-                    'price': float(row[2])
-                }
-            )
+    # with open(file_name, 'rt') as f:
+    #     rows = csv.reader(f)
+    #     header = next(rows)
+    #     for row in rows:
+    #         table.append(
+    #             {
+    #                 'name': row[0],
+    #                 'shares': int(row[1]),
+    #                 'price': float(row[2])
+    #             }
+    #         )
     
-    return table
+    # return table
+    
+    return fileparse.parser_csv(filename=file_name,
+                                select=['name', 'shares', 'price'],
+                                types=[str, int, float],
+                                delimiter=',')
 
 def read_prices(filename):
-     data = {}
-     with open(filename, 'rt') as f:
-         rows = csv.reader(f)
-         for row in rows:
-            #  print(row)
-             data[row[0]]=row[1]
-     return data
+    #  data = {}
+    #  with open(filename, 'rt') as f:
+    #      rows = csv.reader(f)
+    #      for row in rows:
+    #         #  print(row)
+    #          data[row[0]]=row[1]
+    #  return data
+    
+    return dict(fileparse.parser_csv(filename=filename,
+                                     types=[str, float],
+                                     has_header=False,
+                                     delimiter=','))
  
  # calcualte the current gains
- 
-portfolio = read_portfolio('Work/data/portfolio.csv')
-prices = read_prices('Work/Data/prices.csv')
+
 
 def make_report(portfolio, prices):
     report = []
@@ -48,6 +57,8 @@ def make_report(portfolio, prices):
         
     return report
 
+portfolio = read_portfolio('Data/portfolio.csv')
+prices = read_prices('Data/prices.csv')
 def make_report_args():
     return make_report(portfolio, prices)
 
@@ -67,5 +78,12 @@ def portfolio_report(file_portfolio: str, file_price: str):
     report = make_report(portfolio, prices)
     print_report(report) 
         
-print_report(make_report_args())
+# print_report(make_report_args())
+
+def main(argv):
+    portfolio_report(file_portfolio=argv[1], file_price=argv[2])
+    
+if __name__ == '__main__':
+    import sys
+    main(sys.argv)
 
