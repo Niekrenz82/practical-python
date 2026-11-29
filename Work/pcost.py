@@ -26,10 +26,7 @@ def portfolio_cost(file_name: str, verbose = False) -> float:
     
     portfolio = report.read_portfolio(file_name=file_name)
     
-    for row in portfolio:
-        total_price += row['shares'] * row['price']
-    
-    return total_price
+    return portfolio.total_cost
 
 # if len(sys.argv) == 2:
 #     filename = sys.argv[1]

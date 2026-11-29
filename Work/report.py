@@ -6,6 +6,7 @@ from pprint import pprint
 import fileparse
 import stock
 import tableformat
+from portfolio import Portfolio
 
 def read_portfolio(file_name: str) -> list:
     'Function that takes in a csv file, and converts to a list'
@@ -33,7 +34,7 @@ def read_portfolio(file_name: str) -> list:
     
     portfolio = [stock.Stock(d['name'], d['shares'], d['price']) for d in portdicts]
     
-    return portfolio
+    return Portfolio(portfolio)
 
 def read_prices(filename):
     #  data = {}
