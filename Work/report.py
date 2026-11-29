@@ -4,6 +4,8 @@
 import csv
 from pprint import pprint
 import fileparse
+import stock
+import tableformat
 
 def read_portfolio(file_name: str) -> list:
     'Function that takes in a csv file, and converts to a list'
@@ -23,10 +25,15 @@ def read_portfolio(file_name: str) -> list:
     
     # return table
     
-    return fileparse.parser_csv(filename=file_name,
-                                select=['name', 'shares', 'price'],
-                                types=[str, int, float],
-                                delimiter=',')
+    with open(file_name, 'rt') as f:
+        portdicts = fileparse.parse_csv(f,
+                                    select=['name', 'shares', 'price'],
+                                    types=[str, int, float],
+                                    delimiter=',')
+    
+    portfolio = [stock.Stock(d['name'], d['shares'], d['price']) for d in portdicts]
+    
+    return portfolio
 
 def read_prices(filename):
     #  data = {}
@@ -37,10 +44,11 @@ def read_prices(filename):
     #          data[row[0]]=row[1]
     #  return data
     
-    return dict(fileparse.parser_csv(filename=filename,
-                                     types=[str, float],
-                                     has_header=False,
-                                     delimiter=','))
+    with open(filename, 'rt') as f:
+        return dict(fileparse.parse_csv(f,
+                                         types=[str, float],
+                                         has_header=False,
+                                         delimiter=','))
  
  # calcualte the current gains
 
@@ -49,39 +57,38 @@ def make_report(portfolio, prices):
     report = []
     for holding in portfolio:
         report.append((
-            holding['name'],
-            holding['shares'],
-            holding['price'],
-            float(prices[holding['name']]) - holding['price']
+            holding.name,
+            holding.shares,
+            holding.price,
+            float(prices[holding.name]) - holding.price
         ))
         
     return report
 
-portfolio = read_portfolio('Data/portfolio.csv')
-prices = read_prices('Data/prices.csv')
-def make_report_args():
-    return make_report(portfolio, prices)
 
-def print_report(report):
+def print_report(report, formatter):
     headers = ('Name', 'Shares', 'Price', 'Change')
 
-    for c in headers:
-        print(f'{c:>10s} ', end='')
-    print('')
-    print(('-'*10+' ')*4)
+    # for c in headers:
+    #     print(f'{c:>10s} ', end='')
+    # print('')
+    # print(('-'*10+' ')*4)
+    formatter.headings(headers)
     for name, shares, price, change in report:
-        print(f'{name:>10s} {shares:>10d} {price:>10.2f} {change:>10.2f}')
+        rowdata = [name, str(shares), f'{price:>10.2f}', f'{change:>10.2f}']
+        formatter.row(rowdata)
         
-def portfolio_report(file_portfolio: str, file_price: str):
+def portfolio_report(file_portfolio: str, file_price: str, fmt='txt'):
     portfolio = read_portfolio(file_portfolio)
     prices = read_prices(file_price)
     report = make_report(portfolio, prices)
-    print_report(report) 
+    formatter = tableformat.create_formatter(fmt=fmt)
+    print_report(report, formatter=formatter) 
         
 # print_report(make_report_args())
 
 def main(argv):
-    portfolio_report(file_portfolio=argv[1], file_price=argv[2])
+    portfolio_report(file_portfolio=argv[1], file_price=argv[2], fmt=argv[3])
     
 if __name__ == '__main__':
     import sys
