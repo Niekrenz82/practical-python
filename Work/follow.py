@@ -10,12 +10,12 @@ def follow(filename):
         if line == '':
             time.sleep(0.1)
             continue
-        fields = line.split(',')
+        # fields = line.split(',')
         # name = fields[0].strip('"')
         # price = float(fields[1])
-        change = float(fields[4])
-        if change < 0:
-            yield line
+        # change = float(fields[4])
+        # if change < 0:
+        yield line
 
 if __name__ == '__main__':
     import report
