@@ -87,6 +87,14 @@ def main(argv):
     portfolio_report(file_portfolio=argv[1], file_price=argv[2], fmt=argv[3])
     
 if __name__ == '__main__':
+    
+    import logging
+    logging.basicConfig(
+        filename = 'app.log',            # Name of the log file (omit to use stderr)
+        filemode = 'w',                  # File mode (use 'a' to append)
+        level    = logging.DEBUG,      # Logging level (DEBUG, INFO, WARNING, ERROR, or CRITICAL)
+    )
+    
     import sys
     main(sys.argv)
 

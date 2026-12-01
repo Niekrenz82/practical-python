@@ -3,6 +3,9 @@
 # Exercise 3.3 / 3.17
 
 import csv
+import logging
+
+log = logging.getLogger(__name__)
 
 def parse_csv(lines, select = None, types = None, has_header = True, delimiter=','):
     '''
@@ -48,6 +51,7 @@ def parse_csv(lines, select = None, types = None, has_header = True, delimiter='
                 record = row
             records.append(record)
         except ValueError as e:
-            print(f'Row {j}: {e}')
+            log.warning('Couldn`t parse : %s', row_all)
+            log.debug("Reasons : %s", e)
 
     return records
