@@ -1,7 +1,7 @@
-from follow import follow
+from .follow import follow
 import csv
-import tableformat
-import report
+from . import tableformat
+from . import report
 
 def select_columns(rows, idx):
     for row in rows:

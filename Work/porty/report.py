@@ -3,10 +3,10 @@
 # Exercise 2.4
 import csv
 from pprint import pprint
-import fileparse
-import stock
-import tableformat
-from portfolio import Portfolio
+from . import fileparse
+from . import stock
+from . import tableformat
+from .portfolio import Portfolio
 
 def read_portfolio(file_name: str, **opt) -> list:
     'Function that takes in a csv file, and converts to a list'

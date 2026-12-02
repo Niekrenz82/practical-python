@@ -1,4 +1,4 @@
-from typedproperty import typedproperty, Float, Integer, String
+from .typedproperty import typedproperty, Float, Integer, String
 
 class Stock:
     __slots__ = ('_shares', '_name', '_price')
